@@ -41,8 +41,8 @@ from scipy import signal, stats
 from scipy.ndimage import percentile_filter
 from scipy.optimize import brentq
 
-BASE_DIR = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a")
-OUT_DIR = BASE_DIR / "scratch" / "am_carrier_audit"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = REPO_ROOT / "data"
 CACHE_DIR = OUT_DIR / "cached_epochs"
 
 FS = 0.1

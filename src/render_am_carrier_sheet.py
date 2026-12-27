@@ -9,7 +9,7 @@
 Renders the 4-Panel Publication Master Sheet for the 1,575-Station-Day Global
 EarthScope Hadamard Twin-World Search for an Oscillating Gravitational Coupling G(t)
 and Monopole Planetary Strain h_0(f):
-  /root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/planetary_am_carrier_observational_sheet.png
+  figures/planetary_am_carrier_observational_sheet.png
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import numpy as np
 
-BASE_DIR = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a")
-OUT_DIR = BASE_DIR / "scratch" / "am_carrier_audit"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = REPO_ROOT / "data"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -319,7 +319,8 @@ def main() -> None:
     ax_d.grid(True, axis="y", which="both", ls=":", alpha=0.45)
     ax_d.legend(loc="upper left", framealpha=0.94, fontsize=7.65)
 
-    out_png = BASE_DIR / "planetary_am_carrier_observational_sheet.png"
+    out_png = REPO_ROOT / "figures" / "planetary_am_carrier_observational_sheet.png"
+    out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=240)
     plt.close(fig)
     print(f"Saved {out_png}")

@@ -34,7 +34,7 @@ from scipy import signal
 from obspy import UTCDateTime
 from obspy.clients.fdsn import Client
 
-OUT_DIR = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/am_carrier_audit")
+OUT_DIR = Path(__file__).resolve().parent.parent / "data"
 CACHE_DIR = OUT_DIR / "cached_epochs"
 
 EPOCHS = [
