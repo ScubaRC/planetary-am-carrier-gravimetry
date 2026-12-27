@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this analysis, software, or formalization, please cite it as below."
+title: "Search for a Coherent Millihertz Oscillation of Newton's Gravitational Constant and Monopole Planetary Strain Across 1,575 Global Observatory-Days"
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+authors:
+  - family-names: "Herbin"
+    given-names: "Timothy E."
+    orcid: "https://orcid.org/0009-0003-3707-1216"
+    affiliation: "Scuba Research Collective (ScubaRC)"
+keywords:
+  - gravitation
+  - Newton gravitational constant
+  - time-varying fundamental constants
+  - normal modes
+  - Earth free oscillations
+  - gravimetry
+  - ultralight dark matter
+  - Lean 4
