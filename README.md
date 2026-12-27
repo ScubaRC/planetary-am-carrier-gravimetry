@@ -1,6 +1,9 @@
 # Global 8-Observatory Hadamard Search for a Millihertz Oscillating Gravitational Coupling `G(t)` and Monopole Planetary Strain (`2021–2024`, `1,575` Station-Days)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25672654.svg)](https://doi.org/10.5281/zenodo.25672654)
+
 **Author:** Timothy E. Herbin (*Scuba Research Collective / ScubaRC*, ORCID: `0009-0003-3707-1216`)  
+**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25672654`](https://doi.org/10.5281/zenodo.25672654) (Concept DOI: [`10.5281/zenodo.25672653`](https://doi.org/10.5281/zenodo.25672653))  
 **Verification:** 6 Lean 4.34.1 Theorems (`0 sorryAx`) + Reproducible Public EarthScope FDSN Pipeline (`35` 45-day channel-epochs, `38,103` narrowband channels across `0.20–10.00 mHz`).
 
 ## Summary of Key Empirical Results
