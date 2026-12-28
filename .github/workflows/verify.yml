@@ -1,4 +1,4 @@
-name: Verify EarthScope Spectra & Lean 4 Proofs
+name: Verify EarthScope Spectra & Auxiliary Checks
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  verify-spectra-and-proofs:
+  verify-spectra-and-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,12 +29,18 @@ jobs:
           $HOME/.elan/bin/elan toolchain install leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan toolchain install stable
           $HOME/.elan/bin/elan default leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan default stable
 
-      - name: Kernel-check all 6 Lean 4 theorems and forbid sorryAx
+      - name: Check auxiliary discrete Hadamard parity script with -DwarningAsError=true
         run: |
+          set -euo pipefail
           lean --version
-          OUT=$(lean lean/PlanetaryAMCarrierTheorems.lean 2>&1)
+          OUT=$(lean -DwarningAsError=true lean/PlanetaryAMCarrierTheorems.lean 2>&1)
           echo "$OUT"
-          if echo "$OUT" | grep -q "sorryAx"; then
-            echo "ERROR: sorryAx detected in PlanetaryAMCarrierTheorems.lean!"
+          if echo "$OUT" | grep -qiE "sorryAx|declaration uses 'sorry'"; then
+            echo "ERROR: sorryAx or sorry detected in PlanetaryAMCarrierTheorems.lean!"
+            exit 1
+          fi
+          AXIOM_CHECKS=$(echo "$OUT" | grep -c "axioms" || true)
+          if [ "$AXIOM_CHECKS" -lt 8 ]; then
+            echo "ERROR: expected 8 #print axioms reports, got $AXIOM_CHECKS"
             exit 1
           fi

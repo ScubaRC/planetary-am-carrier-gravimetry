@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this analysis, software, or formalization, please cite it as below."
-title: "Search for a Coherent Millihertz Oscillation of Newton's Gravitational Constant and Monopole Planetary Strain Across 1,575 Global Observatory-Days"
+message: "If you use this analysis or software, please cite it using the metadata below."
+title: "Constraints on Millihertz Oscillations of Newton's Gravitational Constant and Scalar Monopole Strain from Eight Global Underground Observatories (2021–2024)"
 version: 1.0.0
 doi: 10.5281/zenodo.25672654
 date-released: 2026-12-26
 license: MIT
+repository-code: "https://github.com/ScubaRC/planetary-am-carrier-gravimetry"
 authors:
   - family-names: "Herbin"
     given-names: "Timothy E."
@@ -18,4 +19,3 @@ keywords:
   - Earth free oscillations
   - gravimetry
   - ultralight dark matter
-  - Lean 4

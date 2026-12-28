@@ -6,9 +6,9 @@
 # ]
 # ///
 """
-Renders the 4-Panel Publication Master Sheet for the 1,575-Station-Day Global
-EarthScope Hadamard Twin-World Search for an Oscillating Gravitational Coupling G(t)
-and Monopole Planetary Strain h_0(f):
+Renders the 4-Panel Publication Master Sheet for the 8-Observatory Global
+EarthScope Hadamard Search for an Oscillating Gravitational Coupling G(t)
+and Monopole Planetary Strain h_0(f) (35 channel-epochs, 1,575 channel-days):
   figures/planetary_am_carrier_observational_sheet.png
 """
 
@@ -52,8 +52,8 @@ def main() -> None:
     gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.31, wspace=0.23, left=0.065, right=0.975, top=0.915, bottom=0.068)
 
     fig.suptitle(
-        "Global 8-Observatory Hadamard Twin-World Search for a Millihertz Oscillating Gravitational Coupling G(t) (1,575 Station-Days, 2021–2024)",
-        fontsize=12.6,
+        "Constraints on Millihertz Oscillations of G(t) from Eight Global Underground Observatories (35 Channel-Epochs, 2021–2024)",
+        fontsize=12.4,
         fontweight="bold",
         y=0.968,
         color="#111827",
@@ -114,11 +114,11 @@ def main() -> None:
 
     # Compact inset box listing the 4 balanced quadrants + BFO LGZ/VHZ commutator
     quad_box = (
-        "Balanced 4-Quadrant Array (1,575 st-days):\n"
+        "Balanced 4-Quadrant Array (35 ch-epochs, 1,575 ch-days):\n"
         "• NE: II.BFO (LGZ+VHZ) + IU.KONO\n"
         "• NW: IU.CCM + II.PFO   • SE: II.SUR + II.WRAB\n"
         "• SW: IU.NWAO + IU.SNZO\n"
-        "BFO LGZ−VHZ Commutator: 0.42–0.52 pm/s²"
+        "BFO LGZ−VHZ Residual: 0.42–0.52 pm/s²"
     )
     ax_a.text(
         0.975,
@@ -158,19 +158,19 @@ def main() -> None:
             cns_max.append(float(np.max(chi2_ns[m])))
             cew_max.append(float(np.max(chi2_ew[m])))
 
-    ax_b.plot(fb_max, cns_max, color="#94A3B8", lw=0.95, alpha=0.85, label="North–South Mirror Null Twin M_NS (max envelope, med = 8.17)")
-    ax_b.plot(fb_max, cew_max, color="#F59E0B", lw=0.85, alpha=0.72, label="East–West Mirror Null Twin M_EW (max envelope, med = 8.20)")
+    ax_b.plot(fb_max, cns_max, color="#94A3B8", lw=0.95, alpha=0.85, label="North–South Parity Null M_NS (max envelope, med = 8.17)")
+    ax_b.plot(fb_max, cew_max, color="#F59E0B", lw=0.85, alpha=0.72, label="East–West Parity Null M_EW (max envelope, med = 8.20)")
     ax_b.plot(fb_max, c00_max, color="#1D4ED8", lw=1.15, alpha=0.92, label="Global Monopole Channel M₀₀ (max envelope, med = 8.21)")
 
     thresh = res["global_chi2_8_search"]["look_elsewhere_95_threshold_chi2_df8"]
     ax_b.axhline(thresh, color="#DC2626", ls="--", lw=1.5, label=f"38,103-trial Global 95% Threshold (χ²₈ = {thresh:.2f})")
 
-    # Highlight the ONLY peak above threshold: 0.81456 mHz (_0S_0 from E2023 Mw 7.2 Alaska quake!)
+    # Highlight the ONLY peak above threshold: 0.81456 mHz (_0S_0 from E2023 Jun 15, 2023 Mw 7.2 Tonga quake)
     ax_b.scatter([0.81456], [140.19], color="#DC2626", s=55, zorder=7, edgecolor="white", lw=0.9)
     ax_b.annotate(
         "Earth $_0S_0$ Radial Breathing Mode (0.81456 mHz)\n"
-        "• M₀₀ = 140.2 vs. Null Twins ≤ 17.6 (8.0× monopole isolation!)\n"
-        "• Vetoed as cosmic carrier: 93.1% in E2023 (Jul 2023 Mw 7.2 Alaska)\n"
+        "• M₀₀ = 140.2 vs. Parity Nulls ≤ 17.6 (8.0× monopole isolation)\n"
+        "• Vetoed as cosmic carrier: 93.1% in E2023 (Jun 15, 2023 Mw 7.2 Tonga)\n"
         "• Quiet 3-yr stack (E2021+E2022+E2024): χ²₆ = 9.68 (no steady carrier)",
         xy=(0.81456, 140.19),
         xytext=(1.75, 84.0),
@@ -196,7 +196,7 @@ def main() -> None:
     ax_b.set_ylim(0.0, 162.0)
     ax_b.set_xlabel("Frequency f [mHz]  (38,103 channels, Δf = 0.2572 μHz)")
     ax_b.set_ylabel("4-Year Matched-Filter Power Statistic χ²₈")
-    ax_b.set_title("(b) Blind 38,103-Channel Search: Monopole M₀₀ vs. Parity Null Twins", fontsize=10.2)
+    ax_b.set_title("(b) Blind 38,103-Channel Search: Monopole M₀₀ vs. Parity Null Channels", fontsize=10.2)
     ax_b.grid(True, ls=":", alpha=0.45)
     ax_b.legend(loc="upper right", framealpha=0.94, fontsize=7.5)
 
@@ -280,7 +280,7 @@ def main() -> None:
     ax_d.scatter([0], [4.5e-17], color="#991B1B", marker="s", s=64, zorder=7)
 
     w_bar = 0.34
-    bars1 = ax_d.bar(x_pos - w_bar / 2, h_all4, width=w_bar, color="#3B82F6", edgecolor="#1D4ED8", alpha=0.88, label="This work: All 4 epochs (2021–2024, incl. E2023 Mw 7.2)")
+    bars1 = ax_d.bar(x_pos - w_bar / 2, h_all4, width=w_bar, color="#3B82F6", edgecolor="#1D4ED8", alpha=0.88, label="This work: All 4 epochs (2021–2024, incl. E2023 Jun 15 Mw 7.2 Tonga)")
     bars2 = ax_d.bar(x_pos + w_bar / 2, h_q3, width=w_bar, color="#10B981", edgecolor="#047857", alpha=0.90, label="This work: Quiet 3-epoch stationary carrier limit")
 
     for i, (v4, v3) in enumerate(zip(h_all4, h_q3)):
@@ -300,8 +300,8 @@ def main() -> None:
             )
 
     ax_d.annotate(
-        "20.2× tighter at $_0S_0$\n(2.23×10⁻¹⁸ vs 4.5×10⁻¹⁷)\n+ 5 overtones beating 1965!",
-        xy=(0.17, 2.23e-18),
+        "20.2× tighter at $_0S_0$\n(2.23×10⁻¹⁸ vs 4.5×10⁻¹⁷)\n+ 5 overtones below 1965 floor",
+        xy=(0.30, 1.95e-18),
         xytext=(1.15, 7.0e-19),
         arrowprops=dict(arrowstyle="->", color="#065F46", lw=1.25),
         fontsize=8.0,

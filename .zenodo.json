@@ -1,0 +1,24 @@
+{
+  "title": "Constraints on Millihertz Oscillations of Newton's Gravitational Constant and Scalar Monopole Strain from Eight Global Underground Observatories (2021–2024)",
+  "upload_type": "software",
+  "description": "Barometrically decontaminated 0.20–10.00 mHz vertical-acceleration spectral analysis across 8 underground EarthScope FDSN observatories (9 vertical sensors including co-located II.BFO 00.LGZ + 00.VHZ; 35 forty-five-day channel-epochs = 1,575 channel-days across 2021–2024), placing 95% CL upper limits on coherent oscillations of Newton's gravitational constant G(t) and scalar dark-matter monopole strain across Earth's self-gravitating radial normal modes 0S0–5S0.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26",
+  "creators": [
+    {
+      "name": "Herbin, Timothy E.",
+      "affiliation": "Scuba Research Collective (ScubaRC)",
+      "orcid": "0009-0003-3707-1216"
+    }
+  ],
+  "keywords": [
+    "gravitation",
+    "Newton gravitational constant",
+    "normal modes",
+    "Earth free oscillations",
+    "gravimetry",
+    "EarthScope FDSN",
+    "ultralight dark matter"
+  ]
+}
