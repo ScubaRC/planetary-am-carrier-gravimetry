@@ -1,0 +1,85 @@
+{
+  "schema": "scubarc.provenance_manifest.v3",
+  "repository": "planetary-am-carrier-gravimetry",
+  "scope_statement": "Verifies exact SHA-256 digests and byte sizes of the complete pinned 9-artifact repository inventory, validates all 123 declared, source-mapped numerical statistics with canonical and semantic unit checks (not an assertion of exhaustive manuscript prose coverage or physical raw-waveform validation), and reconciles post-render figure PNG invariants. Does NOT execute raw FDSN miniSEED waveform deconvolution replay.",
+  "unbundled_inputs_and_limitations": [
+    "Raw EarthScope FDSN miniSEED continuous waveforms and StationXML pole-zero files across the 35 channel-epochs (1,575 nominal channel-days; 31 observatory-epochs = 1,395 nominal observatory-days) are external unbundled upstream archives.",
+    "data/global_fetch_manifest.json records per-trace fetch, duty-cycle, and barometric-admittance metadata (21/35 LDO pressure fits), while data/am_carrier_global_results.json and data/am_carrier_spectra_curves.npz are post-processed cached summary and 38,103-channel spectral artifacts.",
+    "Raw pre-deconvolution miniSEED end-to-end replay is unbundled and not executed in CI; signal-injection diagnostics operate on cached cleaned acc_clean traces (0.16-20 mHz bandpass under fixed smooth_mask and baseline hollowed-ring variances) plus 5,000 Fourier sub-bin recovery trials.",
+    "Specific named-earthquake event attribution for the observed E2023 0S0-band excess is omitted because bundled channel-epoch spectral summaries do not retain raw sub-epoch FDSN event timestamps; empirical results state only an observed E2023 0S0-band excess and no statistically significant steady AM carrier under the specified spherical-harmonic model and tested epoch windows."
+  ],
+  "tracked_artifacts": [
+    {
+      "artifact_id": "global_fetch_manifest",
+      "path": "data/global_fetch_manifest.json",
+      "bytes": 19093,
+      "sha256": "ce9c42c1737d5a4466e4c56e59ebc5d1b800f8cca8d25017c0b60af1803f4829",
+      "role": "bundled_fetch_manifest",
+      "provenance_note": "Bundled per-trace FDSN epoch metadata (35 channel-epochs, 31 observatory-epochs, 21/35 LDO fits)."
+    },
+    {
+      "artifact_id": "am_carrier_global_results",
+      "path": "data/am_carrier_global_results.json",
+      "bytes": 13392,
+      "sha256": "427b28e289f50258718e5d66528fe583aae5f4b71ea1f445241de9ea76dea1e8",
+      "role": "bundled_summary_json",
+      "provenance_note": "Bundled post-processed global Hadamard search, PREM transfer, and 95% CL upper-limit summary JSON."
+    },
+    {
+      "artifact_id": "am_carrier_spectra_curves",
+      "path": "data/am_carrier_spectra_curves.npz",
+      "bytes": 2645572,
+      "sha256": "b97cdbd49d8f3089e1897782b3580732f2e749d6a69bcc2d48817f55ba1df31b",
+      "role": "bundled_spectra_npz",
+      "provenance_note": "Bundled 38,103-channel narrowband Hadamard chi^2, ASD, and 95% CL upper-limit spectral arrays."
+    },
+    {
+      "artifact_id": "verify_published_am_carrier_invariants_py",
+      "path": "src/verify_published_am_carrier_invariants.py",
+      "bytes": 3490,
+      "sha256": "467d4f8b6aa61c5ce5254b524010fc54fdfa9ab4468265f3f21df0ade164f208",
+      "role": "analysis_script",
+      "provenance_note": "Bundled offline invariant checker for 38,103-channel NPZ and JSON summaries."
+    },
+    {
+      "artifact_id": "render_am_carrier_sheet_py",
+      "path": "src/render_am_carrier_sheet.py",
+      "bytes": 14957,
+      "sha256": "1a18795e4362af68afac424f16bedf157e6105c892a99059788ad60c54b979b3",
+      "role": "renderer_script",
+      "provenance_note": "Deterministic 4-panel observational summary figure renderer."
+    },
+    {
+      "artifact_id": "fetch_and_clean_global_gravimetry_py",
+      "path": "src/fetch_and_clean_global_gravimetry.py",
+      "bytes": 12409,
+      "sha256": "2d5cc624e94f5df566a882cba00df4769c9e293768b05e883f960b984aa00509",
+      "role": "analysis_script",
+      "provenance_note": "Upstream FDSN waveform fetch and barometric cleaning script (not executed in offline CI)."
+    },
+    {
+      "artifact_id": "break_test_and_finalize_am_carrier_py",
+      "path": "src/break_test_and_finalize_am_carrier.py",
+      "bytes": 34971,
+      "sha256": "b1f2d9c12f618b6b2c12912412a6de9409b6d753b467b79fb93b4e77079a4305",
+      "role": "analysis_script",
+      "provenance_note": "Post-cleaning Hadamard spectral estimator and cached-trace injection calibration script."
+    },
+    {
+      "artifact_id": "planetary_lean_theorems",
+      "path": "lean/PlanetaryAMCarrierTheorems.lean",
+      "bytes": 8594,
+      "sha256": "429cf608982f5391e8b9a83f7c3e3a27802497a760b59979f06d688793c778e9",
+      "role": "lean_proof_script",
+      "provenance_note": "Auxiliary discrete Hadamard parity and integer-cleared bound proofs (Lean 4.34.1)."
+    },
+    {
+      "artifact_id": "planetary_lean_auditor",
+      "path": "lean/VerifyModuleAxioms.lean",
+      "bytes": 13573,
+      "sha256": "0be85da0d8c9c53de39c45fdf73585d7d6c2549433a5ad4e7d39a42eb37ea10e",
+      "role": "lean_proof_script",
+      "provenance_note": "Environment-based declaration inventory and transitive kernel DAG axiom auditor (Lean 4.34.1)."
+    }
+  ]
+}

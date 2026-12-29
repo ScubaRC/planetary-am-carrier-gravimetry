@@ -1,0 +1,1237 @@
+{
+  "schema": "scubarc.manuscript_claims.v2",
+  "manuscript": "paper/Planetary_AM_Carrier_OscillatingG_Preprint.tex",
+  "scope_note": "Scope bounded strictly to all declared, source-mapped numerical statistics in the pinned inventory (123 claims across bundled summary/fetch JSONs; not an assertion of exhaustive manuscript prose coverage or physical raw-waveform validation; named seismic event attribution omitted).",
+  "claims": [
+    {
+      "claim_id": "plan_scope_n_stations",
+      "manuscript_location": "Abstract & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "dataset_scope.n_stations",
+      "expected_value": 8,
+      "abs_tol": 0.0,
+      "units": "observatories",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_scope_n_channels",
+      "manuscript_location": "Abstract & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "dataset_scope.n_channels_including_bfo_dual",
+      "expected_value": 9,
+      "abs_tol": 0.0,
+      "units": "channels",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_scope_n_channel_epochs_summary",
+      "manuscript_location": "Abstract, Table 1 & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "dataset_scope.n_channel_epochs_analyzed",
+      "expected_value": 35,
+      "abs_tol": 0.0,
+      "units": "channel-epochs",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_scope_n_channel_epochs_manifest",
+      "manuscript_location": "Abstract & Sec. 2",
+      "source_file": "data/global_fetch_manifest.json",
+      "json_path": "n_ok",
+      "expected_value": 35,
+      "abs_tol": 0.0,
+      "units": "channel-epochs",
+      "evidence_tier": "bundled_fetch_manifest"
+    },
+    {
+      "claim_id": "plan_scope_nominal_channel_days",
+      "manuscript_location": "Abstract, Fig. 1, Table 1 & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "dataset_scope.total_station_days",
+      "expected_value": 1575,
+      "abs_tol": 0.0,
+      "units": "nominal_channel_days",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_scope_n_observatory_epochs",
+      "manuscript_location": "Abstract, Fig. 1, Table 1 & Sec. 2",
+      "source_file": "data/global_fetch_manifest.json",
+      "json_path": "$count_distinct_observatory_epochs:records",
+      "expected_value": 31,
+      "abs_tol": 0.0,
+      "units": "observatory-epochs",
+      "evidence_tier": "bundled_fetch_manifest"
+    },
+    {
+      "claim_id": "plan_scope_n_baro_subtracted",
+      "manuscript_location": "Abstract, Fig. 1a & Sec. 2",
+      "source_file": "data/global_fetch_manifest.json",
+      "json_path": "$count_true:records.baro_subtracted",
+      "expected_value": 21,
+      "abs_tol": 0.0,
+      "units": "channel-epochs",
+      "evidence_tier": "bundled_fetch_manifest"
+    },
+    {
+      "claim_id": "plan_scope_samples_per_trace",
+      "manuscript_location": "Sec. 2",
+      "source_file": "data/global_fetch_manifest.json",
+      "json_path": "records.0.n_samples",
+      "expected_value": 388800,
+      "abs_tol": 0.0,
+      "units": "samples",
+      "evidence_tier": "bundled_fetch_manifest"
+    },
+    {
+      "claim_id": "plan_scope_n_freq_bins",
+      "manuscript_location": "Abstract, Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "dataset_scope.n_freq_bins",
+      "expected_value": 38103,
+      "abs_tol": 0.0,
+      "units": "bins",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_scope_freq_res_uHz",
+      "manuscript_location": "Abstract, Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "dataset_scope.freq_resolution_uHz",
+      "expected_value": 0.2572,
+      "abs_tol": 1e-06,
+      "units": "uHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_scope_hann_scallop",
+      "manuscript_location": "Sec. 3 diagnostic (2)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "dataset_scope.hann_worst_case_halfbin_scallop_included",
+      "expected_value": 0.84883,
+      "abs_tol": 1e-06,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_edge_outliers_before",
+      "manuscript_location": "Sec. 3 diagnostic (1)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector1_edge_padding_fix.n_false_edge_outliers_before_fix",
+      "expected_value": 9,
+      "abs_tol": 0.0,
+      "units": "bins",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_edge_outliers_after",
+      "manuscript_location": "Sec. 3 diagnostic (1)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector1_edge_padding_fix.n_false_edge_outliers_after_fix",
+      "expected_value": 0,
+      "abs_tol": 0.0,
+      "units": "bins",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_mean_g0",
+      "manuscript_location": "Sec. 1",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector2_wgs84_oblateness_leakage.mean_network_g0_m_s2",
+      "expected_value": 9.800525,
+      "abs_tol": 1e-05,
+      "units": "m/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_wgs84_leakage_db",
+      "manuscript_location": "Abstract & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector2_wgs84_oblateness_leakage.M_NS_power_leakage_dB",
+      "expected_value": -64.96,
+      "abs_tol": 0.0001,
+      "units": "dB",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_inj_chi2_00_before",
+      "manuscript_location": "Fig. 1b & Sec. 3 diagnostic (3)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector3_full_35trace_timedomain_halfbin_injection_1mHz.observed_chi2_00_before_injection",
+      "expected_value": 8.46,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_inj_chi2_00_after",
+      "manuscript_location": "Fig. 1b & Sec. 3 diagnostic (3)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector3_full_35trace_timedomain_halfbin_injection_1mHz.recovered_chi2_00_after_35trace_injection",
+      "expected_value": 24.17,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_inj_chi2_ns_before",
+      "manuscript_location": "Fig. 1b & Sec. 3 diagnostic (3)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector3_full_35trace_timedomain_halfbin_injection_1mHz.observed_chi2_NS_before_injection",
+      "expected_value": 0.84,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_inj_chi2_ns_after",
+      "manuscript_location": "Fig. 1b & Sec. 3 diagnostic (3)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector3_full_35trace_timedomain_halfbin_injection_1mHz.recovered_chi2_NS_after_35trace_injection",
+      "expected_value": 0.83,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_mc_cov_min",
+      "manuscript_location": "Abstract & Sec. 3 diagnostic (4)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector4_subbin_monte_carlo_coverage.0.empirical_coverage_at_claimed_95CL",
+      "expected_value": 0.959,
+      "abs_tol": 1e-05,
+      "units": "probability",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_mc_cov_max",
+      "manuscript_location": "Abstract & Sec. 3 diagnostic (4)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector4_subbin_monte_carlo_coverage.4.empirical_coverage_at_claimed_95CL",
+      "expected_value": 0.979,
+      "abs_tol": 1e-05,
+      "units": "probability",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_doppler_virial_10mHz",
+      "manuscript_location": "Sec. 3 diagnostic (5)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector5_orbital_doppler_coherence.virial_massive_scalar_Q1e6_bin_drift_at_10mHz",
+      "expected_value": 0.0039,
+      "abs_tol": 1e-06,
+      "units": "bins",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_doppler_planewave_1mHz",
+      "manuscript_location": "Sec. 3 diagnostic (5)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector5_orbital_doppler_coherence.massless_planewave_max_45day_bin_drift_at_1mHz",
+      "expected_value": 0.299,
+      "abs_tol": 1e-05,
+      "units": "bins",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_diag_doppler_planewave_10mHz",
+      "manuscript_location": "Sec. 3 diagnostic (5)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "break_test_diagnostics.vector5_orbital_doppler_coherence.massless_planewave_max_45day_bin_drift_at_10mHz",
+      "expected_value": 2.99,
+      "abs_tol": 0.0001,
+      "units": "bins",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_bfo_comm_min_2021",
+      "manuscript_location": "Fig. 1a & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "bfo_dual_sensor_commutator_audit.0.median_commutator_diff_pms2",
+      "expected_value": 0.4191,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_bfo_comm_max_2023",
+      "manuscript_location": "Fig. 1a & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "bfo_dual_sensor_commutator_audit.2.median_commutator_diff_pms2",
+      "expected_value": 0.5195,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_threshold_95",
+      "manuscript_location": "Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.look_elsewhere_95_threshold_chi2_df8",
+      "expected_value": 42.014,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_med_m00",
+      "manuscript_location": "Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.median_chi2_00_observed",
+      "expected_value": 8.211,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_med_mns",
+      "manuscript_location": "Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.median_chi2_NS_null_twin",
+      "expected_value": 8.173,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_med_mew",
+      "manuscript_location": "Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.median_chi2_EW_null_twin",
+      "expected_value": 8.204,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_med_msad",
+      "manuscript_location": "Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.median_chi2_Saddle_null_twin",
+      "expected_value": 8.126,
+      "abs_tol": 0.0001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_cand0_freq",
+      "manuscript_location": "Abstract, Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.candidates.0.freq_mHz",
+      "expected_value": 0.81456,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_cand0_chi2",
+      "manuscript_location": "Abstract, Fig. 1b, Table 1 & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.candidates.0.chi2_00_df8",
+      "expected_value": 140.19,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_cand0_e2023_chi2",
+      "manuscript_location": "Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.candidates.0.epoch_chi2_breakdown.E2023",
+      "expected_value": 130.51,
+      "abs_tol": 0.001,
+      "units": "chi2_df2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_cand0_e2023_frac",
+      "manuscript_location": "Abstract, Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.candidates.0.max_single_year_power_fraction",
+      "expected_value": 0.931,
+      "abs_tol": 0.0001,
+      "units": "fraction",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_cand0_max_null",
+      "manuscript_location": "Abstract, Fig. 1b & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.candidates.0.max_null_twin_chi2_df8",
+      "expected_value": 17.55,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_cand1_freq",
+      "manuscript_location": "Abstract & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.candidates.1.freq_mHz",
+      "expected_value": 0.81481,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_search_cand1_chi2",
+      "manuscript_location": "Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "global_chi2_8_search.candidates.1.chi2_00_df8",
+      "expected_value": 84.65,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_0S0_weiss_block_ratio",
+      "manuscript_location": "Abstract, Fig. 1a & Sec. 2",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.weiss_block_1965_improvement_ASD_x",
+      "expected_value": 145.5,
+      "abs_tol": 0.001,
+      "units": "ratio",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_0S0_arvanitaki_ratio",
+      "manuscript_location": "Abstract, Fig. 1d, Table 1 & Sec. 3",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.arvanitaki_2016_h0_improvement_quiet3_x",
+      "expected_value": 20.2,
+      "abs_tol": 0.001,
+      "units": "ratio",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_freq",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.freq_mHz",
+      "expected_value": 0.8146,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_mass",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.compton_mass_eV",
+      "expected_value": 3.3689e-18,
+      "abs_tol": 1e-22,
+      "units": "eV",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_Q",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.Q",
+      "expected_value": 5327.0,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_prem_gain",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "prem_radial_modes.0.peak_gravimeter_gain_on_dG_over_G",
+      "expected_value": 6486.07,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_asd",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.network_ASD_nm_s2_rtHz",
+      "expected_value": 0.5224,
+      "abs_tol": 1e-05,
+      "units": "nm/s^2/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_chi2_all4",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.chi2_00_at_nearest_bin_all4",
+      "expected_value": 140.19,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_chi2_quiet3",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.chi2_00_quiet3_df6",
+      "expected_value": 9.68,
+      "abs_tol": 0.001,
+      "units": "chi2_df6",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_dg_quiet3",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.dg_quiet3_95_pms2",
+      "expected_value": 1.7458,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_dg_all4",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.dg_straddle_all4_95_pms2",
+      "expected_value": 5.0475,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_epsG_all4",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.eps_G_resonant_all4_95",
+      "expected_value": 7.940462045361834e-17,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_epsG_quiet3",
+      "manuscript_location": "Table 1 (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.eps_G_resonant_quiet3_95",
+      "expected_value": 2.746325459762379e-17,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_h0_all4",
+      "manuscript_location": "Table 1 & Fig. 1d (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.monopole_strain_h0_all4_95",
+      "expected_value": 6.444063873429857e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_0S0_h0_quiet3",
+      "manuscript_location": "Table 1 & Fig. 1d (0S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.0.monopole_strain_h0_quiet3_95",
+      "expected_value": 2.228774166897859e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_freq",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.freq_mHz",
+      "expected_value": 1.63164,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_mass",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.compton_mass_eV",
+      "expected_value": 6.7479e-18,
+      "abs_tol": 1e-22,
+      "units": "eV",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_Q",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.Q",
+      "expected_value": 1499.0,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_prem_gain",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "prem_radial_modes.1.peak_gravimeter_gain_on_dG_over_G",
+      "expected_value": 152.35,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_asd",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.network_ASD_nm_s2_rtHz",
+      "expected_value": 0.2545,
+      "abs_tol": 1e-05,
+      "units": "nm/s^2/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_chi2_all4",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.chi2_00_at_nearest_bin_all4",
+      "expected_value": 4.49,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_chi2_quiet3",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.chi2_00_quiet3_df6",
+      "expected_value": 1.34,
+      "abs_tol": 0.001,
+      "units": "chi2_df6",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_dg_quiet3",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.dg_quiet3_95_pms2",
+      "expected_value": 0.6123,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_dg_all4",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.dg_straddle_all4_95_pms2",
+      "expected_value": 0.5843,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_epsG_all4",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.eps_G_resonant_all4_95",
+      "expected_value": 3.9133792705591075e-16,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_epsG_quiet3",
+      "manuscript_location": "Table 1 (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.eps_G_resonant_quiet3_95",
+      "expected_value": 4.1011288374959955e-16,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_h0_all4",
+      "manuscript_location": "Table 1 & Fig. 1d (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.monopole_strain_h0_all4_95",
+      "expected_value": 7.040607476846595e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_1S0_h0_quiet3",
+      "manuscript_location": "Table 1 & Fig. 1d (1S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.1.monopole_strain_h0_quiet3_95",
+      "expected_value": 7.378389969510974e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_freq",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.freq_mHz",
+      "expected_value": 2.5105,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_mass",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.compton_mass_eV",
+      "expected_value": 1.0383e-17,
+      "abs_tol": 1e-22,
+      "units": "eV",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_Q",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.Q",
+      "expected_value": 1242.0,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_prem_gain",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "prem_radial_modes.2.peak_gravimeter_gain_on_dG_over_G",
+      "expected_value": 32.74,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_asd",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.network_ASD_nm_s2_rtHz",
+      "expected_value": 0.1861,
+      "abs_tol": 1e-05,
+      "units": "nm/s^2/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_chi2_all4",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.chi2_00_at_nearest_bin_all4",
+      "expected_value": 7.15,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_chi2_quiet3",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.chi2_00_quiet3_df6",
+      "expected_value": 1.35,
+      "abs_tol": 0.001,
+      "units": "chi2_df6",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_dg_quiet3",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.dg_quiet3_95_pms2",
+      "expected_value": 0.4552,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_dg_all4",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.dg_straddle_all4_95_pms2",
+      "expected_value": 0.4282,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_epsG_all4",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.eps_G_resonant_all4_95",
+      "expected_value": 1.334516836851007e-15,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_epsG_quiet3",
+      "manuscript_location": "Table 1 (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.eps_G_resonant_quiet3_95",
+      "expected_value": 1.4186225686751475e-15,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_h0_all4",
+      "manuscript_location": "Table 1 & Fig. 1d (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.monopole_strain_h0_all4_95",
+      "expected_value": 3.48134241902585e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_2S0_h0_quiet3",
+      "manuscript_location": "Table 1 & Fig. 1d (2S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.2.monopole_strain_h0_quiet3_95",
+      "expected_value": 3.700748307207449e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_freq",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.freq_mHz",
+      "expected_value": 3.27118,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_mass",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.compton_mass_eV",
+      "expected_value": 1.3529e-17,
+      "abs_tol": 1e-22,
+      "units": "eV",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_Q",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.Q",
+      "expected_value": 1083.0,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_prem_gain",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "prem_radial_modes.3.peak_gravimeter_gain_on_dG_over_G",
+      "expected_value": 21.69,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_asd",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.network_ASD_nm_s2_rtHz",
+      "expected_value": 0.2084,
+      "abs_tol": 1e-05,
+      "units": "nm/s^2/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_chi2_all4",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.chi2_00_at_nearest_bin_all4",
+      "expected_value": 14.7,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_chi2_quiet3",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.chi2_00_quiet3_df6",
+      "expected_value": 6.48,
+      "abs_tol": 0.001,
+      "units": "chi2_df6",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_dg_quiet3",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.dg_quiet3_95_pms2",
+      "expected_value": 0.6035,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_dg_all4",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.dg_straddle_all4_95_pms2",
+      "expected_value": 0.7079,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_epsG_all4",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.eps_G_resonant_all4_95",
+      "expected_value": 3.330117031728174e-15,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_epsG_quiet3",
+      "manuscript_location": "Table 1 (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.eps_G_resonant_quiet3_95",
+      "expected_value": 2.8391391540751647e-15,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_h0_all4",
+      "manuscript_location": "Table 1 & Fig. 1d (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.monopole_strain_h0_all4_95",
+      "expected_value": 7.056109672972007e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_3S0_h0_quiet3",
+      "manuscript_location": "Table 1 & Fig. 1d (3S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.3.monopole_strain_h0_quiet3_95",
+      "expected_value": 6.015787750734695e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_freq",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.freq_mHz",
+      "expected_value": 4.10618,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_mass",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.compton_mass_eV",
+      "expected_value": 1.6982e-17,
+      "abs_tol": 1e-22,
+      "units": "eV",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_Q",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.Q",
+      "expected_value": 969.0,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_prem_gain",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "prem_radial_modes.4.peak_gravimeter_gain_on_dG_over_G",
+      "expected_value": 28.81,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_asd",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.network_ASD_nm_s2_rtHz",
+      "expected_value": 0.1712,
+      "abs_tol": 1e-05,
+      "units": "nm/s^2/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_chi2_all4",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.chi2_00_at_nearest_bin_all4",
+      "expected_value": 9.9,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_chi2_quiet3",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.chi2_00_quiet3_df6",
+      "expected_value": 3.33,
+      "abs_tol": 0.001,
+      "units": "chi2_df6",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_dg_quiet3",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.dg_quiet3_95_pms2",
+      "expected_value": 0.4255,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_dg_all4",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.dg_straddle_all4_95_pms2",
+      "expected_value": 0.4728,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_epsG_all4",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.eps_G_resonant_all4_95",
+      "expected_value": 1.6746150056133757e-15,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_epsG_quiet3",
+      "manuscript_location": "Table 1 (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.eps_G_resonant_quiet3_95",
+      "expected_value": 1.5069564580969038e-15,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_h0_all4",
+      "manuscript_location": "Table 1 & Fig. 1d (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.monopole_strain_h0_all4_95",
+      "expected_value": 1.0208071037433907e-17,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_4S0_h0_quiet3",
+      "manuscript_location": "Table 1 & Fig. 1d (4S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.4.monopole_strain_h0_quiet3_95",
+      "expected_value": 9.186062780405146e-18,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_freq",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.freq_mHz",
+      "expected_value": 4.88416,
+      "abs_tol": 1e-06,
+      "units": "mHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_mass",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.compton_mass_eV",
+      "expected_value": 2.0199e-17,
+      "abs_tol": 1e-22,
+      "units": "eV",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_Q",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.Q",
+      "expected_value": 922.0,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_prem_gain",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "prem_radial_modes.5.peak_gravimeter_gain_on_dG_over_G",
+      "expected_value": 2.75,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_asd",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.network_ASD_nm_s2_rtHz",
+      "expected_value": 0.196,
+      "abs_tol": 1e-05,
+      "units": "nm/s^2/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_chi2_all4",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.chi2_00_at_nearest_bin_all4",
+      "expected_value": 8.2,
+      "abs_tol": 0.001,
+      "units": "chi2_df8",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_chi2_quiet3",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.chi2_00_quiet3_df6",
+      "expected_value": 3.73,
+      "abs_tol": 0.001,
+      "units": "chi2_df6",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_dg_quiet3",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.dg_quiet3_95_pms2",
+      "expected_value": 0.5068,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_dg_all4",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.dg_straddle_all4_95_pms2",
+      "expected_value": 0.4827,
+      "abs_tol": 0.0001,
+      "units": "pm/s^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_epsG_all4",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.eps_G_resonant_all4_95",
+      "expected_value": 1.7908230754424214e-14,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_epsG_quiet3",
+      "manuscript_location": "Table 1 (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.eps_G_resonant_quiet3_95",
+      "expected_value": 1.8805659306532614e-14,
+      "abs_tol": 1e-22,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_h0_all4",
+      "manuscript_location": "Table 1 & Fig. 1d (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.monopole_strain_h0_all4_95",
+      "expected_value": 1.402644627376224e-16,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_tab1_5S0_h0_quiet3",
+      "manuscript_location": "Table 1 & Fig. 1d (5S0)",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "radial_mode_95CL_bounds.5.monopole_strain_h0_quiet3_95",
+      "expected_value": 1.4729348394206437e-16,
+      "abs_tol": 1e-23,
+      "units": "dimensionless_strain",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_broadband_band0_median_epsG95",
+      "manuscript_location": "Sec. 3 broadband [0.20, 0.50) mHz",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "broadband_95CL_bounds.0.median_direct_eps_G_95",
+      "expected_value": 3.29313188063938e-13,
+      "abs_tol": 1e-19,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_broadband_band1_median_epsG95",
+      "manuscript_location": "Sec. 3 broadband [0.50, 1.00) mHz",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "broadband_95CL_bounds.1.median_direct_eps_G_95",
+      "expected_value": 1.4999568788265126e-13,
+      "abs_tol": 1e-19,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_broadband_band2_median_epsG95",
+      "manuscript_location": "Sec. 3 broadband [1.00, 2.50) mHz",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "broadband_95CL_bounds.2.median_direct_eps_G_95",
+      "expected_value": 6.936904554823081e-14,
+      "abs_tol": 1e-19,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_broadband_band3_median_epsG95",
+      "manuscript_location": "Sec. 3 broadband [2.50, 5.00) mHz",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "broadband_95CL_bounds.3.median_direct_eps_G_95",
+      "expected_value": 4.9270406420590043e-14,
+      "abs_tol": 1e-19,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "plan_broadband_band4_median_epsG95",
+      "manuscript_location": "Sec. 3 broadband [5.00, 10.00) mHz",
+      "source_file": "data/am_carrier_global_results.json",
+      "json_path": "broadband_95CL_bounds.4.median_direct_eps_G_95",
+      "expected_value": 4.990047678231554e-14,
+      "abs_tol": 1e-19,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    }
+  ]
+}

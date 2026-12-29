@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Timothy E. Herbin, Scuba Research Collective (ScubaRC)
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
@@ -8,7 +10,8 @@
 """
 Renders the 4-Panel Publication Master Sheet for the 8-Observatory Global
 EarthScope Hadamard Search for an Oscillating Gravitational Coupling G(t)
-and Monopole Planetary Strain h_0(f) (35 channel-epochs, 1,575 channel-days):
+and Monopole Planetary Strain h_0(f) (35 channel-epochs = 1,575 nominal
+channel-days; 31 observatory-epochs = 1,395 nominal observatory-days):
   figures/planetary_am_carrier_observational_sheet.png
 """
 
@@ -38,7 +41,7 @@ plt.rcParams.update({
 
 
 def main() -> None:
-    res = json.loads((OUT_DIR / "am_carrier_global_results.json").read_text())
+    res = json.loads((OUT_DIR / "am_carrier_global_results.json").read_text(encoding="utf-8"))
     curves = np.load(OUT_DIR / "am_carrier_spectra_curves.npz")
     f_mhz = curves["freqs_mhz"]
     chi2_00 = curves["chi2_00"]
@@ -63,7 +66,6 @@ def main() -> None:
     # PANEL A: 4-Quadrant Planetary Hadamard Array + BFO Dual-Sensor & Network ASD
     # =========================================================================
     ax_a = fig.add_subplot(gs[0, 0])
-    # Decimate ASD curve cleanly preserving extrema in 600 log-spaced buckets
     edges = np.geomspace(0.20, 10.0, 550)
     f_mid, asd_med, asd_p90 = [], [], []
     for i in range(len(edges) - 1):
@@ -76,15 +78,12 @@ def main() -> None:
     asd_med = np.array(asd_med)
     asd_p90 = np.array(asd_p90)
 
-    # Reference 1965 Weiss & Block benchmark (76 nm/s^2/rtHz at 0S0)
     ax_a.axhline(76.0, color="#991B1B", ls="--", lw=1.5, label="Weiss & Block (1965) single-sensor floor (76 nm/s²/√Hz)")
-    # Typical single barometer-cleaned underground station envelope (BFO / CCM / NWAO ~ 3.8 at 0.3 mHz -> 0.85 at 2.5 mHz)
     single_st_curve = np.sqrt((1.05 / (f_mid / 0.815) ** 1.35) ** 2 + 0.82**2)
     ax_a.plot(f_mid, single_st_curve, color="#64748B", ls="-.", lw=1.35, label="Single quiet vault after LDO barometer clean (BFO / CCM / NWAO)")
     ax_a.fill_between(f_mid, asd_med, asd_p90, color="#3B82F6", alpha=0.22, label="8-vault Hadamard network 50th–90th pct envelope")
     ax_a.plot(f_mid, asd_med, color="#1D4ED8", lw=2.0, label="4-yr 8-vault Hadamard M₀₀ median ASD (0.52 nm/s²/√Hz at ₀S₀)")
 
-    # Mark the 6 radial breathing modes _0S_0 .. _5S_0 clearly ABOVE the curve
     for idx_m, mr in enumerate(res["radial_mode_95CL_bounds"]):
         fm = mr["freq_mHz"]
         yv = mr["network_ASD_nm_s2_rtHz"]
@@ -112,9 +111,9 @@ def main() -> None:
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#EFF6FF", edgecolor="#93C5FD", lw=0.8),
     )
 
-    # Compact inset box listing the 4 balanced quadrants + BFO LGZ/VHZ commutator
     quad_box = (
-        "Balanced 4-Quadrant Array (35 ch-epochs, 1,575 ch-days):\n"
+        "Balanced 4-Quadrant Array (35 ch-epochs = 1,575 nominal ch-days;\n"
+        "31 obs-epochs = 1,395 nominal obs-days; 21/35 LDO baro):\n"
         "• NE: II.BFO (LGZ+VHZ) + IU.KONO\n"
         "• NW: IU.CCM + II.PFO   • SE: II.SUR + II.WRAB\n"
         "• SW: IU.NWAO + IU.SNZO\n"
@@ -127,7 +126,7 @@ def main() -> None:
         transform=ax_a.transAxes,
         ha="right",
         va="top",
-        fontsize=7.35,
+        fontsize=7.15,
         color="#0F172A",
         bbox=dict(boxstyle="round,pad=0.32", facecolor="#F8FAFC", edgecolor="#CBD5E1", alpha=0.95),
     )
@@ -146,7 +145,6 @@ def main() -> None:
     # PANEL B: 38,103-Channel Matched-Filter Chi^2_8 Spectrum (M_00 vs Null Twins)
     # =========================================================================
     ax_b = fig.add_subplot(gs[0, 1])
-    # Plot peak-preserving bucketed envelopes across 750 bins so every single spike is 100% visible!
     b_edges = np.linspace(0.20, 10.0, 750)
     fb_max, c00_max, cns_max, cew_max = [], [], [], []
     for i in range(len(b_edges) - 1):
@@ -165,29 +163,30 @@ def main() -> None:
     thresh = res["global_chi2_8_search"]["look_elsewhere_95_threshold_chi2_df8"]
     ax_b.axhline(thresh, color="#DC2626", ls="--", lw=1.5, label=f"38,103-trial Global 95% Threshold (χ²₈ = {thresh:.2f})")
 
-    # Highlight the ONLY peak above threshold: 0.81456 mHz (_0S_0 from E2023 Jun 15, 2023 Mw 7.2 Tonga quake)
+    # Highlight the ONLY peak above threshold: 0.81456 mHz (observed E2023 _0S_0-band excess)
     ax_b.scatter([0.81456], [140.19], color="#DC2626", s=55, zorder=7, edgecolor="white", lw=0.9)
     ax_b.annotate(
         "Earth $_0S_0$ Radial Breathing Mode (0.81456 mHz)\n"
         "• M₀₀ = 140.2 vs. Parity Nulls ≤ 17.6 (8.0× monopole isolation)\n"
-        "• Vetoed as cosmic carrier: 93.1% in E2023 (Jun 15, 2023 Mw 7.2 Tonga)\n"
-        "• Quiet 3-yr stack (E2021+E2022+E2024): χ²₆ = 9.68 (no steady carrier)",
+        "• Observed E2023 $_0S_0$-band excess: 93.1% in E2023 (2023-06-01..07-16 UTC)\n"
+        "• Quiet 3-yr stack (E2021+E2022+E2024): χ²₆ = 9.68\n"
+        "  (no statistically significant steady AM carrier)",
         xy=(0.81456, 140.19),
-        xytext=(1.75, 84.0),
+        xytext=(1.75, 80.0),
         arrowprops=dict(arrowstyle="->", color="#991B1B", lw=1.3),
-        fontsize=7.55,
+        fontsize=7.35,
         color="#7F1D1D",
-        bbox=dict(boxstyle="round,pad=0.33", facecolor="#FEF2F2", edgecolor="#FCA5A5", lw=0.9),
+        bbox=dict(boxstyle="round,pad=0.32", facecolor="#FEF2F2", edgecolor="#FCA5A5", lw=0.9),
     )
 
-    # Also show 35-trace synthetic half-bin injection marker at 1.00 mHz!
+    # Cached acc_clean 35-trace synthetic half-bin bandpass injection marker at 1.00 mHz
     ax_b.scatter([1.00], [24.17], color="#059669", marker="^", s=52, zorder=7, edgecolor="white", lw=0.7)
     ax_b.annotate(
-        "35-trace 95%-CL half-bin injection\n(M₀₀: 8.5 → 24.2; M_NS: 0.84 → 0.83)",
+        "35-trace 95%-CL half-bin bandpass injection\n(cached acc_clean; M₀₀: 8.5 → 24.2; M_NS: 0.84 → 0.83)",
         xy=(1.00, 24.17),
-        xytext=(2.35, 53.0),
+        xytext=(2.35, 51.0),
         arrowprops=dict(arrowstyle="->", color="#047857", lw=1.15),
-        fontsize=7.55,
+        fontsize=7.45,
         color="#065F46",
         bbox=dict(boxstyle="round,pad=0.26", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.85),
     )
@@ -204,7 +203,6 @@ def main() -> None:
     # PANEL C: 95% CL Upper Limit on Universal Oscillating G(t): |delta G(f) / G_0|
     # =========================================================================
     ax_c = fig.add_subplot(gs[1, 0])
-    # Bucket preserving BOTH broadband median/p95 AND exact narrow resonant dips!
     c_edges = np.geomspace(0.20, 10.0, 600)
     fc_m, eg_min, eg_med, eg_p95 = [], [], [], []
     for i in range(len(c_edges) - 1):
@@ -224,7 +222,6 @@ def main() -> None:
     ax_c.plot(fc_m, eg_med, color="#2563EB", lw=1.5, ls="--", label="Broadband median direct limit (4.9×10⁻¹⁴ across 2.5–10 mHz)")
     ax_c.plot(fc_m, eg_min, color="#1E3A8A", lw=1.8, label="Full PREM Self-Gravitating Transfer Bound |δG(f)/G₀|₉₅ (All 4 yrs)")
 
-    # Plot quiet-3-year resonant markers at _0S_0 .. _5S_0
     q3_f = [m["freq_mHz"] for m in res["radial_mode_95CL_bounds"]]
     q3_v = [m["eps_G_resonant_quiet3_95"] for m in res["radial_mode_95CL_bounds"]]
     ax_c.scatter(q3_f, q3_v, color="#DC2626", marker="D", s=34, zorder=7, edgecolor="white", lw=0.7, label="Quiet-3-yr stationary carrier resonant bound (2.75×10⁻¹⁷ at ₀S₀)")
@@ -275,18 +272,17 @@ def main() -> None:
     h_all4 = [m["monopole_strain_h0_all4_95"] for m in modes_list]
     h_q3 = [m["monopole_strain_h0_quiet3_95"] for m in modes_list]
 
-    # Plot Arvanitaki, Dimopoulos & Van Tilburg (PRL 2016) / Weiss & Block (1965) _0S_0 benchmark
-    ax_d.axhline(4.5e-17, color="#991B1B", ls="--", lw=1.6, label="Arvanitaki et al. (PRL 2016) 'Earth' benchmark at ₀S₀ (4.5×10⁻¹⁷)")
+    ax_d.axhline(4.5e-17, color="#991B1B", ls="--", lw=1.6, label="Arvanitaki et al. (PRL 2016) single-₀S₀ benchmark (|h₀| = 4.5×10⁻¹⁷, from 1965 ₀S₀ noise)")
     ax_d.scatter([0], [4.5e-17], color="#991B1B", marker="s", s=64, zorder=7)
 
     w_bar = 0.34
-    bars1 = ax_d.bar(x_pos - w_bar / 2, h_all4, width=w_bar, color="#3B82F6", edgecolor="#1D4ED8", alpha=0.88, label="This work: All 4 epochs (2021–2024, incl. E2023 Jun 15 Mw 7.2 Tonga)")
-    bars2 = ax_d.bar(x_pos + w_bar / 2, h_q3, width=w_bar, color="#10B981", edgecolor="#047857", alpha=0.90, label="This work: Quiet 3-epoch stationary carrier limit")
+    ax_d.bar(x_pos - w_bar / 2, h_all4, width=w_bar, color="#3B82F6", edgecolor="#1D4ED8", alpha=0.88, label="This work: All 4 epochs (2021–2024, incl. observed E2023 ₀S₀-band excess)")
+    ax_d.bar(x_pos + w_bar / 2, h_q3, width=w_bar, color="#10B981", edgecolor="#047857", alpha=0.90, label="This work: Quiet 3-epoch stationary carrier limit")
 
     for i, (v4, v3) in enumerate(zip(h_all4, h_q3)):
         if i == 0:
             ax_d.text(x_pos[i] - w_bar / 2, v4 * 1.15, f"{v4:.2e}", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#1E40AF")
-            ax_d.text(x_pos[i] + w_bar / 2, v3 * 1.15, f"{v3:.2e}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#065F46")
+            ax_d.text(x_pos[i] + w_bar / 2 + 0.05, v3 * 1.15, f"{v3:.2e}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#065F46")
         else:
             ax_d.text(
                 x_pos[i],
@@ -300,24 +296,26 @@ def main() -> None:
             )
 
     ax_d.annotate(
-        "20.2× tighter at $_0S_0$\n(2.23×10⁻¹⁸ vs 4.5×10⁻¹⁷)\n+ 5 overtones below 1965 floor",
-        xy=(0.30, 1.95e-18),
-        xytext=(1.15, 7.0e-19),
+        "20.2× tighter at $_0S_0$ (|h₀| ≤ 2.23×10⁻¹⁸)\n"
+        "5 radial modes ($_0S_0$ + 4 overtones $_1S_0$–$_4S_0$)\n"
+        "below PRL '16 single-$_0S_0$ level; $_5S_0$: 1.47×10⁻¹⁶",
+        xy=(0.17, 2.23e-18),
+        xytext=(0.95, 5.8e-19),
         arrowprops=dict(arrowstyle="->", color="#065F46", lw=1.25),
-        fontsize=8.0,
+        fontsize=7.45,
         fontweight="bold",
         color="#065F46",
-        bbox=dict(boxstyle="round,pad=0.30", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.85),
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.85),
     )
 
     ax_d.set_yscale("log")
     ax_d.set_xticks(x_pos)
     ax_d.set_xticklabels(m_names, fontsize=8.3)
     ax_d.set_ylim(3.5e-19, 3.8e-16)
-    ax_d.set_ylabel("95% CL Monopole Scalar Strain Limit |h₀|")
-    ax_d.set_title("(d) Monopole Acoustic Strain |h₀| Across Radial Overtones ₀S₀–₅S₀", fontsize=10.2)
+    ax_d.set_ylabel("95% CL Dimensionless Scalar Strain Limit |h₀|")
+    ax_d.set_title("(d) Dimensionless Monopole Strain |h₀| Across Radial Modes ₀S₀–₅S₀", fontsize=10.2)
     ax_d.grid(True, axis="y", which="both", ls=":", alpha=0.45)
-    ax_d.legend(loc="upper left", framealpha=0.94, fontsize=7.65)
+    ax_d.legend(loc="upper left", framealpha=0.94, fontsize=7.55)
 
     out_png = REPO_ROOT / "figures" / "planetary_am_carrier_observational_sheet.png"
     out_png.parent.mkdir(parents=True, exist_ok=True)

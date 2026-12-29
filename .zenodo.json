@@ -1,7 +1,7 @@
 {
   "title": "Constraints on Millihertz Oscillations of Newton's Gravitational Constant and Scalar Monopole Strain from Eight Global Underground Observatories (2021–2024)",
   "upload_type": "software",
-  "description": "Barometrically decontaminated 0.20–10.00 mHz vertical-acceleration spectral analysis across 8 underground EarthScope FDSN observatories (9 vertical sensors including co-located II.BFO 00.LGZ + 00.VHZ; 35 forty-five-day channel-epochs = 1,575 channel-days across 2021–2024), placing 95% CL upper limits on coherent oscillations of Newton's gravitational constant G(t) and scalar dark-matter monopole strain across Earth's self-gravitating radial normal modes 0S0–5S0.",
+  "description": "Barometrically decontaminated 0.20–10.00 mHz vertical-acceleration spectral analysis across 8 underground EarthScope FDSN observatories (9 vertical channels including co-located II.BFO 00.LGZ + 00.VHZ; 35 forty-five-day channel-epochs = 1,575 nominal channel-days; 31 distinct observatory-epochs = 1,395 nominal observatory-days; co-located LDO barometric pressure subtraction on 21/35 channel-epochs across 2021–2024), reporting an observed E2023 0S0-band excess and no statistically significant steady AM carrier under the specified spherical-harmonic model and tested epoch windows, and placing 95% CL upper limits on coherent oscillations of Newton's gravitational constant G(t) and scalar dark-matter monopole strain across Earth's self-gravitating radial normal modes 0S0–5S0.",
   "license": "MIT",
   "version": "1.0.0",
   "publication_date": "2026-12-26",

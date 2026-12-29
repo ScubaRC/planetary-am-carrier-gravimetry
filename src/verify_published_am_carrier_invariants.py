@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Timothy E. Herbin, Scuba Research Collective (ScubaRC)
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
@@ -6,9 +8,10 @@
 # ///
 """
 Offline deterministic CI invariant verifier for ScubaRC/planetary-am-carrier-gravimetry.
-Checks the published 38,103-channel Hadamard spectra (`data/am_carrier_spectra_curves.npz`)
-and global results JSON (`data/am_carrier_global_results.json`) without hammering external
-EarthScope FDSN servers on every CI push.
+Checks the bundled 38,103-channel Hadamard spectra (`data/am_carrier_spectra_curves.npz`),
+channel-epoch metadata (`data/global_fetch_manifest.json`), and global results JSON
+(`data/am_carrier_global_results.json`). Note: raw upstream FDSN miniSEED waveforms are
+unbundled and are not re-deconvolved in CI.
 """
 
 from __future__ import annotations
@@ -21,8 +24,16 @@ DATA_DIR = REPO_ROOT / "data"
 
 
 def main() -> None:
-    res = json.loads((DATA_DIR / "am_carrier_global_results.json").read_text())
+    res = json.loads((DATA_DIR / "am_carrier_global_results.json").read_text(encoding="utf-8"))
+    manifest = json.loads((DATA_DIR / "global_fetch_manifest.json").read_text(encoding="utf-8"))
     npz = np.load(DATA_DIR / "am_carrier_spectra_curves.npz")
+
+    records = manifest["records"]
+    assert len(records) == 35 and manifest["n_ok"] == 35, f"Expected 35 channel-epochs, got {len(records)}"
+    obs_epochs = {(r["epoch"], ".".join(r["station_id"].split(".")[:2])) for r in records}
+    assert len(obs_epochs) == 31, f"Expected 31 distinct observatory-epochs (1,395 obs-days), got {len(obs_epochs)}"
+    n_baro = sum(1 for r in records if r.get("baro_subtracted") is True)
+    assert n_baro == 21, f"Expected baro_subtracted on 21/35 channel-epochs, got {n_baro}"
 
     freqs = npz["freqs_mhz"]
     chi2_00 = npz["chi2_00"]
@@ -34,7 +45,7 @@ def main() -> None:
     peak_f_mhz = float(freqs[peak_idx])
     peak_chi2 = float(chi2_00[peak_idx])
 
-    # Verify blind 0S0 radial breathing mode detection at 0.81456-0.81481 mHz
+    # Verify observed E2023 0S0-band normal-mode excess at 0.81456-0.81481 mHz
     assert 0.8140 <= peak_f_mhz <= 0.8152, f"Unexpected peak frequency {peak_f_mhz} mHz"
     assert peak_chi2 > 135.0, f"Expected chi2_00 > 135 at 0S0, got {peak_chi2}"
     assert float(chi2_ns[peak_idx]) < 20.0 and float(chi2_ew[peak_idx]) < 20.0, "Null twins leaked at 0S0!"
@@ -52,9 +63,12 @@ def main() -> None:
         json.dumps(
             {
                 "status": "PASS",
+                "n_channel_epochs_verified": len(records),
+                "n_observatory_epochs_verified": len(obs_epochs),
+                "n_baro_subtracted_verified": n_baro,
                 "n_channels_verified": len(freqs),
-                "blind_0S0_peak_mHz": round(peak_f_mhz, 5),
-                "blind_0S0_chi2_8": round(peak_chi2, 2),
+                "observed_0S0_peak_mHz": round(peak_f_mhz, 5),
+                "observed_0S0_chi2_8": round(peak_chi2, 2),
                 "quiet_0S0_deltaG_over_G0_95CL": dg_quiet,
                 "quiet_0S0_h0_95CL": h0_quiet,
                 "improvement_over_PRL116_031102_x": round(4.5e-17 / h0_quiet, 2),

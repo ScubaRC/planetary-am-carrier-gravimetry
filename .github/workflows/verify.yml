@@ -17,30 +17,31 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v4
 
-      - name: Verify 38,103-Channel Hadamard Spectra & Render Observational Sheet
-        run: |
-          uv run src/verify_published_am_carrier_invariants.py
-          uv run src/render_am_carrier_sheet.py
-
-      - name: Install Lean 4 via elan
-        run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
-          $HOME/.elan/bin/elan toolchain install leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan toolchain install stable
-          $HOME/.elan/bin/elan default leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan default stable
-
-      - name: Check auxiliary discrete Hadamard parity script with -DwarningAsError=true
+      - name: Verify Provenance Hashes, Declared Claims, 38,103-Channel Spectra & Observational Sheet
         run: |
           set -euo pipefail
-          lean --version
-          OUT=$(lean -DwarningAsError=true lean/PlanetaryAMCarrierTheorems.lean 2>&1)
-          echo "$OUT"
-          if echo "$OUT" | grep -qiE "sorryAx|declaration uses 'sorry'"; then
-            echo "ERROR: sorryAx or sorry detected in PlanetaryAMCarrierTheorems.lean!"
-            exit 1
-          fi
-          AXIOM_CHECKS=$(echo "$OUT" | grep -c "axioms" || true)
-          if [ "$AXIOM_CHECKS" -lt 8 ]; then
-            echo "ERROR: expected 8 #print axioms reports, got $AXIOM_CHECKS"
-            exit 1
-          fi
+          uv run python src/verify_provenance_and_claims.py --phase pre --manifest data/provenance_manifest.json --claims data/manuscript_claims.json
+          uv run src/verify_published_am_carrier_invariants.py
+          uv run src/render_am_carrier_sheet.py
+          uv run python src/verify_provenance_and_claims.py --phase post --manifest data/provenance_manifest.json --claims data/manuscript_claims.json
+
+      - name: Install Pinned Lean v4.34.1 via elan (Strict Pin, Zero Fallback)
+        run: |
+          set -euo pipefail
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.1
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.34.1
+          VER=$("$HOME/.elan/bin/lean" --version)
+          echo "$VER"
+          echo "$VER" | grep -q "Lean (version 4.34.1,"
+
+      - name: Compile Pinned Lean Module, Run leanchecker --fresh & Execute Environment Axiom Auditor
+        run: |
+          set -euo pipefail
+          VER=$(lean --version)
+          echo "$VER"
+          echo "$VER" | grep -q "Lean (version 4.34.1,"
+          lean -DwarningAsError=true -o lean/PlanetaryAMCarrierTheorems.olean lean/PlanetaryAMCarrierTheorems.lean
+          LEAN_PATH=lean "$(elan which leanchecker)" --fresh PlanetaryAMCarrierTheorems
+          LEAN_PATH=lean lean --run lean/VerifyModuleAxioms.lean

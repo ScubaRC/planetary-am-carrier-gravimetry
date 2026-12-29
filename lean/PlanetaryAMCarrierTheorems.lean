@@ -1,10 +1,17 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Timothy E. Herbin, Scuba Research Collective (ScubaRC)
 /-!
 # Auxiliary Discrete Hadamard Parity & Integer-Bound Check Script
-Checked in **Lean 4.34.1** with `-DwarningAsError=true` and `#print axioms` on every declaration.
+Checked in **Lean 4.34.1** with `-DwarningAsError=true`, `leanchecker --fresh`,
+`VerifyModuleAxioms.lean`, and `#print axioms` on every user theorem.
 
 Provides auxiliary discrete algebraic checks for the 4-quadrant Hadamard channel
 combinations (`M_00`, `M_NS`, `M_EW`, `M_Saddle`) and integer-cleared arithmetic bounds
-used in the 8-observatory (`35` channel-epoch, `1,575` channel-day) EarthScope analysis.
+accompanying the 8-observatory (`9` vertical channels; `35` forty-five-day channel-epochs =
+`1,575` nominal channel-days; `31` observatory-epochs = `1,395` nominal observatory-days;
+`21/35` `LDO` barometric pressure fits) EarthScope spectral analysis, which reports an
+observed `E2023` `_0S_0`-band excess and no statistically significant steady AM carrier
+under the specified spherical-harmonic model and tested epoch windows.
 -/
 
 set_option autoImplicit false
@@ -124,19 +131,22 @@ theorem thm4_prem_radial_breathing_resonance_amplification
   have _hid : (qN * kDen) * (qN * kDen) = kDen ^ 2 * qN ^ 2 := by grind
   exact ⟨by grind, by decide⟩
 
-/-- Discrete check 5: Nonzero squared difference `(aQuake1 - aQuake2)² > 0` for `aQuake1 > aQuake2`. -/
+/-- Discrete check 5: Nonzero squared difference `(aEpoch1 - aEpoch2)² > 0` for `aEpoch1 > aEpoch2`. -/
 theorem thm5_multi_epoch_stationary_carrier_vs_quake_decay
-    (aCarrier aQuake1 aQuake2 : Int) (hdecay : aQuake1 > aQuake2) :
+    (aCarrier aEpoch1 aEpoch2 : Int) (hdecay : aEpoch1 > aEpoch2) :
     (aCarrier - aCarrier) ^ 2 = 0 ∧
-    (aQuake1 - aQuake2) ^ 2 > 0 := by
-  have hne : aQuake1 - aQuake2 ≠ 0 := by grind
-  have hpos : (aQuake1 - aQuake2) ^ 2 > 0 := sq_pos_of_ne_zero _ hne
+    (aEpoch1 - aEpoch2) ^ 2 > 0 := by
+  have hne : aEpoch1 - aEpoch2 ≠ 0 := by grind
+  have hpos : (aEpoch1 - aEpoch2) ^ 2 > 0 := sq_pos_of_ne_zero _ hne
   exact ⟨by grind, hpos⟩
 
 /-- Discrete check 6: 4-channel Hadamard Parseval sum-of-squares identity
     `M_00² + M_NS² + M_EW² + M_Saddle² = 4 w² (nEast² + nWest² + sEast² + sWest²)`
-    and integer-cleared arithmetic ratio checks from the 35-channel-epoch (`1,575` channel-day)
-    dataset (including the `E2023` June 15, 2023 Tonga `M_w 7.2` `_0S_0` single-epoch fraction). -/
+    and integer-cleared arithmetic ratio checks from the 35-channel-epoch (`1,575` nominal
+    channel-day; `31` observatory-epoch = `1,395` nominal observatory-day) dataset, reflecting
+    the observed `E2023` (`2023-06-01..2023-07-16` nominal UTC) `_0S_0`-band excess and no
+    statistically significant steady AM carrier under the specified spherical-harmonic model
+    and tested epoch windows. -/
 theorem thm6_hadamard_parseval_orthogonality_and_empirical_witnesses
     (w aG : Int) (x : PlanetaryQuadArray) :
     let cCarrier : PlanetaryQuadArray := { nEast := aG, nWest := aG, sEast := aG, sWest := aG }
